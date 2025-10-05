@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capital Banco - Cajero Automático</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Pantalla de Inicio -->
+    <div id="loginScreen" class="screen active">
+        <div class="container">
+            <div class="bank-logo">
+                <img src="./Imagenes/logo_capital.jpg" alt="Capital Banco">
+                <h1>CAPITAL BANCO 🏧</h1>
+            </div>
+            
+            <div class="login-form">
+                <h2>Iniciar Sesión</h2>
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" placeholder="Ingrese su usuario">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" placeholder="Ingrese su contraseña">
+                </div>
+                <button id="loginBtn" class="btn btn-primary">Iniciar Sesión</button>
+                <button id="registerBtn" class="btn btn-secondary">Registrar Usuario</button>
+                <div id="loginError" class="error-message"></div>
+                <div id="loginAttempts" class="attempts-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Registro -->
+    <div id="registerScreen" class="screen">
+        <div class="container">
+            <h2>Registro de Usuario</h2>
+            <div class="register-form">
+                <div class="form-group">
+                    <label for="regNombre">Nombre:</label>
+                    <input type="text" id="regNombre" placeholder="Ingrese su nombre">
+                </div>
+                <div class="form-group">
+                    <label for="regApellido">Apellido:</label>
+                    <input type="text" id="regApellido" placeholder="Ingrese su apellido">
+                </div>
+                <div class="form-group">
+                    <label for="regDireccion">Dirección:</label>
+                    <input type="text" id="regDireccion" placeholder="Ingrese su dirección">
+                </div>
+                <div class="form-group">
+                    <label for="regIdentificacion">Número de Identificación:</label>
+                    <input type="text" id="regIdentificacion" placeholder="Ingrese su identificación">
+                </div>
+                <div class="form-group">
+                    <label for="regUsuario">Usuario:</label>
+                    <input type="text" id="regUsuario" placeholder="Elija un usuario">
+                </div>
+                <div class="form-group">
+                    <label for="regContrasena">Contraseña:</label>
+                    <input type="password" id="regContrasena" placeholder="Elija una contraseña">
+                </div>
+                <div class="form-group">
+                    <label for="tipoCuenta">Tipo de Cuenta:</label>
+                    <select id="tipoCuenta">
+                        <option value="ahorros">Cuenta de Ahorros</option>
+                        <option value="corriente">Cuenta Corriente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="saldoInicial">Saldo Inicial:</label>
+                    <input type="number" id="saldoInicial" placeholder="Ingrese saldo inicial" min="0">
+                </div>
+                <button id="registerSubmitBtn" class="btn btn-primary">Registrar</button>
+                <button id="backToLoginBtn" class="btn btn-secondary">Volver al Login</button>
+                <div id="registerError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Transacciones -->
+    <div id="transactionScreen" class="screen">
+        <div class="container">
+            <div class="header">
+                <h2>Bienvenido, <span id="clientName"></span></h2>
+                <div class="account-info">
+                    <p>Cuenta: <span id="accountNumber"></span></p>
+                    <p>Tipo: <span id="accountType"></span></p>
+                    <p>Saldo: $<span id="currentBalance">0</span></p>
+                </div>
+            </div>
+            
+            <div class="transaction-menu">
+                <button id="consultarSaldoBtn" class="btn btn-transaction">💰 Consultar Saldo</button>
+                <button id="depositarBtn" class="btn btn-transaction">💳 Depositar</button>
+                <button id="retirarBtn" class="btn btn-transaction">💸 Retirar</button>
+                <button id="transferirBtn" class="btn btn-transaction">🔄 Transferir</button>
+                <button id="consultarMovimientosBtn" class="btn btn-transaction">📋 Consultar Movimientos</button>
+                <button id="modificarDatosBtn" class="btn btn-transaction">✏️ Modificar Datos</button>
+                <button id="salirBtn" class="btn btn-danger">🚪 Salir</button>
+            </div>
+
+            <div id="transactionContent" class="transaction-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal para operaciones -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
